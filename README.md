@@ -27,6 +27,14 @@ sudo ./burrow run --image alpine --mem 64m --net /bin/sh
 
 Inside, `hostname` prints `burrow`. Type `exit` to leave.
 
+## How a container starts
+
+```mermaid
+flowchart LR
+  I["Docker Hub image"] --> O["Layered file system"]
+  O --> N["New namespaces"] --> G["Memory and CPU limits"] --> W["Network"] --> S["Block risky system calls"] --> P["Your command"]
+```
+
 ## Limits
 
 - **For learning only.** Do not run untrusted code in it.
