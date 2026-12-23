@@ -16,7 +16,7 @@ A container is an ordinary Linux process wearing a costume. Burrow sews that cos
 
 ## Try it
 
-You need Linux, or WSL2 on Windows, and Go 1.22.
+You need Linux, or WSL2 on Windows, and Go 1.25.
 
 ```bash
 git clone https://github.com/rajmodi262/burrow.git
@@ -37,8 +37,9 @@ flowchart LR
 
 ## Limits
 
-- **For learning only.** Do not run untrusted code in it.
-- It does not check image signatures.
+- **For learning only.** Do not run untrusted code or untrusted images in it: unpacking follows links inside an image, so a bad image could write outside its folder.
+- Only one container with `--net` at a time.
+- It does not check image signatures or digests.
 - It cannot open ports to the outside.
 - The automatic tests cover reading and formatting. The isolation itself was checked by hand.
 
